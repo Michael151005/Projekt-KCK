@@ -1,3 +1,4 @@
+
 @using System.IO
 
 <div class="klient-layout animate-fade">
@@ -139,8 +140,17 @@
                                 @poz.Ilość @poz.Jednostka × @poz.CenaJednostkowa.ToString("F2") zł
                             </div>
                         </div>
-                        <div style="font-weight: 700; color: var(--skolima-cyan);">
-                            @poz.Wartosc.ToString("F2") zł
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div style="font-weight: 700; color: var(--skolima-cyan); white-space: nowrap;">
+                                @poz.Wartosc.ToString("F2") zł
+                            </div>
+                            <button type="button"
+                                    class="btn-ghost"
+                                    style="padding: 6px 10px; color: #EF4444; border: 1px solid #EF4444;"
+                                    title="Usuń tę pozycję z koszyka"
+                                    @onclick="() => UsunPozycjeZKoszyka(poz)">
+                                Usuń
+                            </button>
                         </div>
                     </div>
                 }
@@ -206,7 +216,6 @@
                     📱 BLIK
                 </button>
             </div>
-        
 
             <!-- Szczegóły wybranej metody -->
             @if (wybranaMetoda == MetodaPlatnosci.Gotowka)
@@ -465,6 +474,14 @@
 
         sztukiDlaProduktu[produkt.Nazwa] = 0;
         await WyslijPowiadomienie($"Dodano do koszyka: {produkt.Nazwa} ({ilosc} szt.)", true);
+    }
+
+    private async Task UsunPozycjeZKoszyka(PozycjaKoszyka pozycja)
+    {
+        if (koszyk.UsunPozycje(pozycja))
+        {
+            await WyslijPowiadomienie($"Usunięto z koszyka: {pozycja.Nazwa}.", true);
+        }
     }
 
     private async Task WyczyscKoszyk()

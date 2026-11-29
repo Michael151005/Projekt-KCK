@@ -47,5 +47,26 @@
     "Kwota": 588084.09,
     "MetodaPlatnosci": "BLIK",
     "DataTransakcji": "2026-11-27T19:45:34.8926937+01:00"
+  },
+  {
+    "Pozycje": [
+      {
+        "Nazwa": "PB 98",
+        "Ilo\u015B\u0107": 5,
+        "CenaJednostkowa": 5.30,
+        "Jednostka": "l",
+        "Wartosc": 26.50
+      },
+      {
+        "Nazwa": "Hot-dog",
+        "Ilo\u015B\u0107": 5,
+        "CenaJednostkowa": 9.00,
+        "Jednostka": "szt.",
+        "Wartosc": 45.00
+      }
+    ],
+    "Kwota": 71.50,
+    "MetodaPlatnosci": "BLIK",
+    "DataTransakcji": "2026-11-29T19:00:42.623171+01:00"
   }
 ]
